@@ -15,11 +15,11 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class OrdersFilter {
+public class OrderAuditFilter {
     private UUID ticketId;
     private UUID userId;
     private BigDecimal price;
-    private OrderStatusEnum status;
+    private OrderAuditStatusEnum status;
     private OffsetDateTime createdDateFrom;
     private OffsetDateTime createdDateTo;
     private OffsetDateTime reservedUntilFrom;

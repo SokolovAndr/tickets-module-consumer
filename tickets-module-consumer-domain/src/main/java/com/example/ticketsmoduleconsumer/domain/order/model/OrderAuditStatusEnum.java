@@ -17,7 +17,7 @@ import java.util.stream.Collectors;
 
 @Getter
 @RequiredArgsConstructor
-public enum OrderStatusEnum implements BaseEnum {
+public enum OrderAuditStatusEnum implements BaseEnum {
 
     WAITING(1, "Ожидание оплаты"),
     TIME_OUT(2, "Время на оплату истекло"),
@@ -28,10 +28,10 @@ public enum OrderStatusEnum implements BaseEnum {
     private final Integer id;
     private final String description;
 
-    private static final Map<Integer, OrderStatusEnum> ORDER_STATUS_BY_ID_MAP = Arrays.stream(values()).collect(Collectors.toUnmodifiableMap(OrderStatusEnum::getId, Function.identity()));
+    private static final Map<Integer, OrderAuditStatusEnum> ORDER_AUDIT_STATUS_BY_ID_MAP = Arrays.stream(values()).collect(Collectors.toUnmodifiableMap(OrderAuditStatusEnum::getId, Function.identity()));
 
     @NonNull
-    public static OrderStatusEnum get(@NonNull final Integer id) {
-        return Optional.ofNullable(ORDER_STATUS_BY_ID_MAP.get(id)).orElseThrow(() -> new IllegalArgumentException(String.format("Неизвестный id=%s", id)));
+    public static OrderAuditStatusEnum get(@NonNull final Integer id) {
+        return Optional.ofNullable(ORDER_AUDIT_STATUS_BY_ID_MAP.get(id)).orElseThrow(() -> new IllegalArgumentException(String.format("Неизвестный id=%s", id)));
     }
 }

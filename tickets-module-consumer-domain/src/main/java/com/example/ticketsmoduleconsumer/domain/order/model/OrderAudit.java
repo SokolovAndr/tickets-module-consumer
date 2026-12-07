@@ -15,10 +15,10 @@ import java.util.UUID;
 @Setter
 @NoArgsConstructor
 @SuperBuilder
-public class Order extends CommonModel {
+public class OrderAudit extends CommonModel {
     private UUID ticketId;
     private UUID userId;
-    private OrderStatusEnum status;
+    private OrderAuditStatusEnum status;
     private BigDecimal price;
 
     private OffsetDateTime reservedUntil;

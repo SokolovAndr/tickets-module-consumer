@@ -4,16 +4,15 @@
                    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
                         http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.4.xsd">
 
-    <changeSet id="create_order_consumer_table" author="andrei.sokolov">
+    <changeSet id="create_orders_audit_table" author="andrei.sokolov">
         <preConditions onError="MARK_RAN">
             <not>
-                <tableExists tableName="order_consumer"/>
+                <tableExists tableName="orders_audit"/>
             </not>
         </preConditions>
 
-        <createTable tableName="order_consumer">
-            <column name="id" type="UUID" remarks="Идентификатор"
-                    defaultValueComputed="gen_random_uuid()">
+        <createTable tableName="orders_audit">
+            <column name="id" type="UUID" remarks="Идентификатор">
                 <constraints primaryKey="true" nullable="false"/>
             </column>
 
@@ -29,12 +28,11 @@
                 <constraints nullable="false"/>
             </column>
 
-            <column name="created_at" type="TIMESTAMP" remarks="Дата и время создания"
-                    defaultValueComputed="CURRENT_TIMESTAMP">
+            <column name="created_at" type="TIMESTAMPTZ" remarks="Дата и время создания">
                 <constraints nullable="false"/>
             </column>
 
-            <column name="reserved_until" type="TIMESTAMP" remarks="Забронировано до">
+            <column name="reserved_until" type="TIMESTAMPTZ" remarks="Забронировано до">
                 <constraints nullable="false"/>
             </column>
 
@@ -42,27 +40,27 @@
                 <constraints nullable="false"/>
             </column>
 
-            <column name="paid_at" type="TIMESTAMP" remarks="Дата и время оплаты"/>
+            <column name="paid_at" type="TIMESTAMPTZ" remarks="Дата и время оплаты"/>
 
-            <column name="canceled_at" type="TIMESTAMP" remarks="Дата и время отмены"/>
+            <column name="canceled_at" type="TIMESTAMPTZ" remarks="Дата и время отмены"/>
 
-            <column name="refunded_at" type="TIMESTAMP" remarks="Дата и время возврата"/>
+            <column name="refunded_at" type="TIMESTAMPTZ" remarks="Дата и время возврата"/>
 
-            <column name="updated_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP">
+            <column name="updated_at" type="TIMESTAMPTZ" remarks="Дата и время обновления">
                 <constraints nullable="false"/>
             </column>
 
         </createTable>
 
-        <createIndex tableName="order_consumer" indexName="idx_order_consumer_status">
+        <createIndex tableName="orders_audit" indexName="idx_orders_audit_status">
             <column name="status"/>
         </createIndex>
 
-        <createIndex tableName="order_consumer" indexName="idx_order_consumer_user_id">
+        <createIndex tableName="orders_audit" indexName="idx_orders_audit_user_id">
             <column name="user_id"/>
         </createIndex>
 
-        <createIndex tableName="order_consumer" indexName="idx_order_consumer_ticket_id">
+        <createIndex tableName="orders_audit" indexName="idx_orders_audit_ticket_id">
             <column name="ticket_id"/>
         </createIndex>
 
