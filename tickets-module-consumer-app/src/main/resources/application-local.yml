@@ -3,7 +3,7 @@ spring:
     name: tickets-module-consumer-app
 
   datasource:
-    url: jdbc:postgresql://localhost:6464/tickets_module_consumer_db
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:6464/tickets_module_consumer_db}
     username: postgres
     password: postgres
 
