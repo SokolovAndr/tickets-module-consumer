@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.4.xsd">
+
+    <changeSet id="create_order_consumer_table" author="andrei.sokolov">
+        <preConditions onError="MARK_RAN">
+            <not>
+                <tableExists tableName="order_consumer"/>
+            </not>
+        </preConditions>
+
+        <createTable tableName="order_consumer">
+            <column name="id" type="UUID" remarks="Идентификатор"
+                    defaultValueComputed="gen_random_uuid()">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+
+            <column name="ticket_id" type="UUID" remarks="Идентификатор билета">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="user_id" type="UUID" remarks="Идентификатор пользователя">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="status" type="VARCHAR(50)" remarks="Статус (WAITING/TIME_OUT/PAID/CANCELED/REFUNDED)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="created_at" type="TIMESTAMP" remarks="Дата и время создания"
+                    defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="reserved_until" type="TIMESTAMP" remarks="Забронировано до">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="price" type="DECIMAL(10,2)" remarks="Цена заказа (снимок на момент создания)">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="paid_at" type="TIMESTAMP" remarks="Дата и время оплаты"/>
+
+            <column name="canceled_at" type="TIMESTAMP" remarks="Дата и время отмены"/>
+
+            <column name="refunded_at" type="TIMESTAMP" remarks="Дата и время возврата"/>
+
+            <column name="updated_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+
+        </createTable>
+
+        <createIndex tableName="order_consumer" indexName="idx_order_consumer_status">
+            <column name="status"/>
+        </createIndex>
+
+        <createIndex tableName="order_consumer" indexName="idx_order_consumer_user_id">
+            <column name="user_id"/>
+        </createIndex>
+
+        <createIndex tableName="order_consumer" indexName="idx_order_consumer_ticket_id">
+            <column name="ticket_id"/>
+        </createIndex>
+
+    </changeSet>
+
+</databaseChangeLog>
+
